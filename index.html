@@ -96,6 +96,18 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* Estética premium y fotos completas sobre fondo negro */
+        .product-img-container { background: #000 !important; }
+        .product-img-container img { object-fit: contain; }
+        #catalogo { background: #100f0e !important; border-color: #6b5730 !important; }
+        #catalogo h2 { color: #f9e7bc !important; }
+        #catalogo > div > div > div > p { color: #e6dfd0 !important; }
+        #catalogo > div > div > div > span { color: #dfbd73 !important; }
+        .product-card { background: #211e19 !important; border-color: #655637 !important; }
+        .product-card h3 { color: #f8eacb !important; }
+        .product-card p { color: #ddd4c5 !important; font-size: 0.875rem !important; }
+        .product-card [class*="text-brand-wine"] { color: #f0d391 !important; }
     </style>
 </head>
 <body class="font-sans bg-brand-cream text-brand-textDark antialiased selection:bg-brand-gold selection:text-brand-black">
@@ -243,7 +255,7 @@
                 </h2>
                 <div class="w-20 h-1 bg-brand-gold mx-auto rounded-full mb-6"></div>
                 <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
-                    En <strong class="text-brand-black">Antojo Secreto</strong> creemos que cada detalle cuenta una historia. Nacimos con la pasión de ofrecerte una selección cuidadosamente elegida de productos que combinan calidad, distinción y originalidad. Ya sea que busques consentirte con una rutina de <em>skincare</em>, brindar con un licor artesanal o encontrar ese accesorio único, aquí tenemos el antojo perfecto para ti.
+                    Antojo Secreto nació del deseo de compartir detalles que alegran la vida. Somos un emprendimiento hecho de ilusión, creatividad y mucho cariño: detrás de cada chocolate, cada elección y cada pieza artesanal hay manos que trabajan con dedicación y el sueño de hacer sentir especial a alguien. Nos encanta acompañarte en tus celebraciones, ayudarte a sorprender a quienes quieres o regalarte ese pequeño gusto que te mereces. Gracias por apoyar este sueño y permitirnos ser parte de tus momentos bonitos.
                 </p>
             </div>
 
@@ -264,7 +276,7 @@
                     </div>
                     <h3 class="font-serif text-xl font-bold text-brand-black mb-2">Variedad y Tendencia</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">
-                        Desde belleza coreana, kits de spa y licores artesanales hasta accesorios <em>biker</em>, estilo gótico y artículos anti-estrés.
+                        Chocolates artesanales, autocuidado, licores, accesorios y piezas de mostacilla hechas a mano.
                     </p>
                 </div>
 
@@ -298,9 +310,9 @@
                     </p>
                 </div>
 
-                <!-- Barra de herramientas privada solo para el administrador -->
+                <!-- Editor local: la publicación requiere subir index.html al repositorio -->
                 <div id="admin-toolbar" class="hidden flex-wrap items-center gap-2.5 bg-brand-cream p-3 rounded-2xl border border-brand-gold">
-                    <span class="text-xs font-bold text-brand-wine uppercase px-2"><i class="fas fa-edit mr-1"></i> Modo Edición</span>
+                    <span class="text-xs font-bold text-brand-wine uppercase px-2"><i class="fas fa-edit mr-1"></i> Editor local</span><p class="w-full text-xs text-gray-700">Los cambios se guardan solo en este navegador. Para publicarlos, descarga el HTML y súbelo al repositorio de GitHub. Esta clave no protege la página ni el repositorio.</p>
                     <button type="button" onclick="openProductModal()" class="px-4 py-2.5 rounded-xl bg-brand-black text-brand-gold hover:bg-brand-dark text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow">
                         <i class="fas fa-plus"></i> Agregar Producto
                     </button>
@@ -324,7 +336,7 @@
             <div class="mb-10 space-y-4">
                 <div class="relative max-w-md">
                     <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                    <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="Buscar producto (ej. vino, skincare, medias, casco...)" 
+                    <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="Buscar producto: chocolate, mostacilla, skincare..." 
                         class="w-full pl-11 pr-4 py-3 rounded-xl bg-brand-cream border border-gray-200 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 outline-none text-sm transition-all">
                 </div>
 
@@ -332,21 +344,11 @@
                     <button type="button" onclick="setCategory('Todos')" data-cat="Todos" class="cat-btn active px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-black text-brand-gold shadow-sm shrink-0 transition-all">
                         Todos (<span id="count-all">0</span>)
                     </button>
-                    <button type="button" onclick="setCategory('Licores y Especiales')" data-cat="Licores y Especiales" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">
-                        🍷 Licores y Especiales
-                    </button>
-                    <button type="button" onclick="setCategory('Skincare y Belleza')" data-cat="Skincare y Belleza" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">
-                        ✨ Skincare y Belleza
-                    </button>
-                    <button type="button" onclick="setCategory('Bienestar y Tech')" data-cat="Bienestar y Tech" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">
-                        🎧 Bienestar y Tech
-                    </button>
-                    <button type="button" onclick="setCategory('Accesorios y Estilo')" data-cat="Accesorios y Estilo" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">
-                        💍 Accesorios y Estilo
-                    </button>
-                    <button type="button" onclick="setCategory('Anti-Estrés y Juegos')" data-cat="Anti-Estrés y Juegos" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">
-                        🧸 Anti-Estrés y Juegos
-                    </button>
+                    <button type="button" onclick="setCategory('Chocolates artesanales')" data-cat="Chocolates artesanales" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">Chocolates artesanales</button>
+                    <button type="button" onclick="setCategory('Vinos y cremas')" data-cat="Vinos y cremas" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">Vinos y cremas</button>
+                    <button type="button" onclick="setCategory('Accesorios y detalles')" data-cat="Accesorios y detalles" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">Accesorios y detalles</button>
+                    <button type="button" onclick="setCategory('Skincare y autocuidado')" data-cat="Skincare y autocuidado" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">Skincare y autocuidado</button>
+                    <button type="button" onclick="setCategory('Mostacilla artesanal')" data-cat="Mostacilla artesanal" class="cat-btn px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-brand-cream text-gray-700 hover:bg-brand-gold/20 shrink-0 transition-all">Mostacilla artesanal</button>
                 </div>
             </div>
 
@@ -559,11 +561,11 @@
                     <div>
                         <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Categoría *</label>
                         <select id="prod-category" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream border border-gray-200 focus:border-brand-gold outline-none text-sm">
-                            <option value="Licores y Especiales">Licores y Especiales</option>
-                            <option value="Skincare y Belleza">Skincare y Belleza</option>
-                            <option value="Bienestar y Tech">Bienestar y Tech</option>
-                            <option value="Accesorios y Estilo">Accesorios y Estilo</option>
-                            <option value="Anti-Estrés y Juegos">Anti-Estrés y Juegos</option>
+                            <option value="Chocolates artesanales">Chocolates artesanales</option>
+                            <option value="Vinos y cremas">Vinos y cremas</option>
+                            <option value="Accesorios y detalles">Accesorios y detalles</option>
+                            <option value="Skincare y autocuidado">Skincare y autocuidado</option>
+                            <option value="Mostacilla artesanal">Mostacilla artesanal</option>
                         </select>
                     </div>
                 </div>
@@ -655,7 +657,7 @@
         // Datos oficiales de Antojo Secreto
         const WHATSAPP_NUMBER = "573052942120";
         const ADMIN_SECRET_KEY = "antojo2026";
-        const STORAGE_KEY = "antojo_secreto_catalogo_v1";
+        const STORAGE_KEY = "antojo_secreto_catalogo_v2";
         const REVIEWS_STORAGE_KEY = "antojo_secreto_opiniones_v1";
 
         const defaultReviews = [
@@ -859,229 +861,346 @@
         // Catálogo inicial con los 25 productos de Antojo Secreto e imágenes integradas
         const defaultProducts = [
             {
-                id: "prod_1",
-                order: 1,
-                name: "Vino Artesanal Abocado",
-                category: "Licores y Especiales",
-                price: "$16.000 c/u",
-                desc: "Vino dulce, suave y delicioso, elaborado 100% de forma artesanal. El acompañante ideal para celebraciones, cenas románticas o regalos inolvidables.",
-                image: "assets/productos/prod_1.jpg"
+                        "id": "catalogo_1",
+                        "order": 1,
+                        "name": "Mini figuritas de chocolate",
+                        "category": "Chocolates artesanales",
+                        "price": "$4.000 · 2 unidades",
+                        "desc": "Pequeñas figuras hechas para regalar una sonrisa. En cada bolsita, dos bocaditos artesanales para compartir o disfrutar en cualquier momento.",
+                        "image": "catalogo_p3.jpg"
             },
             {
-                id: "prod_2",
-                order: 2,
-                name: "Cremas de Whisky Artesanales",
-                category: "Licores y Especiales",
-                price: "$16.000 c/u",
-                desc: "Textura cremosa y sabor irresistible 100% artesanal. Disponible en deliciosos sabores: Maracuyá, Uva, Coco y Café.",
-                image: "assets/productos/prod_2.jpg"
+                        "id": "catalogo_2",
+                        "order": 2,
+                        "name": "Tableta premium de chocolate",
+                        "category": "Chocolates artesanales",
+                        "price": "$10.000 sola · $12.000 con relleno",
+                        "desc": "Un detalle delicioso con presentación especial: formas cuidadas, chocolate artesanal y una opción de relleno frutal.",
+                        "image": "catalogo_p4.jpg"
             },
             {
-                id: "prod_3",
-                order: 3,
-                name: "Pósters Navideños Gigantes (90x210 cm)",
-                category: "Licores y Especiales",
-                price: "$25.000 c/u",
-                desc: "Decora puertas, paredes o locales con tamaño real (90 cm ancho x 210 cm alto). Material resistente, colores vivos y 14 diseños disponibles.",
-                image: "assets/productos/prod_3.jpg"
+                        "id": "catalogo_3",
+                        "order": 3,
+                        "name": "Mini tabletas de chocolate",
+                        "category": "Chocolates artesanales",
+                        "price": "$4.000 sola · $6.000 con relleno",
+                        "desc": "Pequeñas tabletas llenas de encanto, ideales para un antojo dulce o un detalle inesperado.",
+                        "image": "catalogo_p5.jpg"
             },
             {
-                id: "prod_4",
-                order: 4,
-                name: "Kit Skincare Spa Completo",
-                category: "Skincare y Belleza",
-                price: "$22.000",
-                desc: "Prepárate para tu rutina facial sin mojarte. Incluye balaca suavecita, 2 muñequeras absorbentes, esponjita facial y pinza. Lavable y reutilizable.",
-                image: "assets/productos/prod_4.jpg"
+                        "id": "catalogo_4",
+                        "order": 4,
+                        "name": "Tableta artesanal",
+                        "category": "Chocolates artesanales",
+                        "price": "$5.000 sola · $6.000 con relleno",
+                        "desc": "Una tableta para decir mucho con un detalle dulce. Elige chocolate solo o relleno de fresa y arándanos.",
+                        "image": "catalogo_p6.jpg"
             },
             {
-                id: "prod_5",
-                order: 5,
-                name: "Kit Beauty Ruby Face (Diadema + Rodillo)",
-                category: "Skincare y Belleza",
-                price: "$20.000 el kit",
-                desc: "Diadema spa ultra suave + rodillo masajeador facial metálico. Ideal para rutina skincare, maquillaje, masaje relajante y crioterapia.",
-                image: "assets/productos/prod_5.jpg"
+                        "id": "catalogo_5",
+                        "order": 5,
+                        "name": "Chocolates con relleno",
+                        "category": "Chocolates artesanales",
+                        "price": "$4.000 sola · $5.000 con relleno",
+                        "desc": "Figuritas delicadas con relleno de mermelada de fresa y arándanos: una combinación dulce y frutal para sorprender.",
+                        "image": "catalogo_p7.jpg"
             },
             {
-                id: "prod_6",
-                order: 6,
-                name: "Mascarillas Faciales Hidrogel SADOER",
-                category: "Skincare y Belleza",
-                price: "$8.000 c/u",
-                desc: "Hidratación profunda y rejuvenecimiento. Elige Rosa Colágeno (suaviza líneas y aporta brillo) u Oro 24K (efecto lifting reafirmante).",
-                image: "assets/productos/prod_6.jpg"
+                        "id": "catalogo_6",
+                        "order": 6,
+                        "name": "Chocolates para compartir",
+                        "category": "Chocolates artesanales",
+                        "price": "$7.000 sola · $9.000 con relleno",
+                        "desc": "Una presentación generosa y especial, preparada para celebrar, compartir y convertir un momento sencillo en un recuerdo bonito.",
+                        "image": "catalogo_p8.jpg"
             },
             {
-                id: "prod_7",
-                order: 7,
-                name: "Parches Hidratantes Ojos y Labios",
-                category: "Skincare y Belleza",
-                price: "$2.500 c/u | 2 x $4.000",
-                desc: "Tratamiento spa focalizado: Vitamina C (ojeras), Algas Verdes (bolsas), Oro 24K (lifting), Niacinamida (anti-arrugas) e Hidratante de Labios.",
-                image: "assets/productos/prod_7.jpg"
+                        "id": "catalogo_7",
+                        "order": 7,
+                        "name": "Vino artesanal abocado",
+                        "category": "Vinos y cremas",
+                        "price": "$16.000",
+                        "desc": "Una preparación artesanal, dulce y suave, para compartir, brindar o sorprender con un sabor diferente.",
+                        "image": "catalogo_p16.jpg"
             },
             {
-                id: "prod_8",
-                order: 8,
-                name: "Parches para Acné Estrellita (120 und)",
-                category: "Skincare y Belleza",
-                price: "$5.000 (6 Packs)",
-                desc: "Seca granitos rápido de forma discreta y tierna. Tecnología hidrocoloide que protege tu piel y evita que toques las imperfecciones. Incluye 120 parches.",
-                image: "assets/productos/prod_8.jpg"
+                        "id": "catalogo_8",
+                        "order": 8,
+                        "name": "Crema de whisky artesanal",
+                        "category": "Vinos y cremas",
+                        "price": "$16.000 cada una",
+                        "desc": "Cremosa, deliciosa y elaborada artesanalmente. Escoge tu sabor favorito: maracuyá, uva, coco o café.",
+                        "image": "catalogo_p17.jpg"
             },
             {
-                id: "prod_9",
-                order: 9,
-                name: "Bálsamo Labial Frutal ADMID (7g)",
-                category: "Skincare y Belleza",
-                price: "$3.000 c/u",
-                desc: "Hidrata labios secos, suaviza y aporta brillo natural sin sensación grasosa. Deliciosos aromas frutales: Aguacate, Naranja y Arándano.",
-                image: "assets/productos/prod_9.jpg"
+                        "id": "catalogo_9",
+                        "order": 9,
+                        "name": "Spinner esfera transformable",
+                        "category": "Accesorios y detalles",
+                        "price": "$15.000",
+                        "desc": "Un juguete sensorial para girar, presionar y convertir una pausa en un momento divertido.",
+                        "image": "catalogo_p11.jpg"
             },
             {
-                id: "prod_10",
-                order: 10,
-                name: "Esponjitas Kawaii con Base Soporte",
-                category: "Skincare y Belleza",
-                price: "$4.000 c/u",
-                desc: "Difumina base, corrector y rubor con acabado uniforme. Forma de gota para zonas difíciles, no absorbe producto en exceso e incluye base soporte.",
-                image: "assets/productos/prod_10.jpg"
+                        "id": "catalogo_10",
+                        "order": 10,
+                        "name": "Toallitas húmedas URBAN",
+                        "category": "Accesorios y detalles",
+                        "price": "$12.000",
+                        "desc": "Practicidad y frescura para llevar al gimnasio, en viajes, en el carro o en el bolso.",
+                        "image": "catalogo_p12.jpg"
             },
             {
-                id: "prod_11",
-                order: 11,
-                name: "Limas de Uñas Kawaii (Grano 100/180)",
-                category: "Skincare y Belleza",
-                price: "$4.000 c/u | Pack x3 $3.000",
-                desc: "Diseños tiernos y coloridos (frutas, flores o pack de animalitos). Perfectas para dar forma y realizar tu manicure profesional en casa.",
-                image: "assets/productos/prod_11.jpg"
+                        "id": "catalogo_11",
+                        "order": 11,
+                        "name": "Decoración navideña gigante",
+                        "category": "Accesorios y detalles",
+                        "price": "$25.000",
+                        "desc": "Diseños festivos para vestir puertas y espacios y llenar hogares y celebraciones de magia navideña.",
+                        "image": "catalogo_p13.jpg"
             },
             {
-                id: "prod_12",
-                order: 12,
-                name: "Toallitas Húmedas URBAN (100 Unidades)",
-                category: "Skincare y Belleza",
-                price: "$12.000",
-                desc: "Fragancia masculina fresca. Fórmula 100% libre de plástico, alcohol y parabenos. Ideales para el gimnasio, carro, barbería o maleta.",
-                image: "assets/productos/prod_12.jpg"
+                        "id": "catalogo_12",
+                        "order": 12,
+                        "name": "Libros para colorear antiestrés",
+                        "category": "Accesorios y detalles",
+                        "price": "$10.000 cada uno",
+                        "desc": "Ilustraciones para desconectarte un rato, jugar con los colores y disfrutar una actividad creativa.",
+                        "image": "catalogo_p34.jpg"
             },
             {
-                id: "prod_13",
-                order: 13,
-                name: "Intercomunicador Casco Q58-Max",
-                category: "Bienestar y Tech",
-                price: "$50.000",
-                desc: "Bluetooth Waterproof para moto con reducción inteligente de ruido, radio FM, música compartida, llamadas manos libres y pantalla LED.",
-                image: "assets/productos/prod_13.jpg"
+                        "id": "catalogo_13",
+                        "order": 13,
+                        "name": "Squeeze desestresantes",
+                        "category": "Accesorios y detalles",
+                        "price": "$2.000–$12.000",
+                        "desc": "Texturas y formas divertidas para apretar, estirar y jugar. Hay opciones para distintos gustos.",
+                        "image": "catalogo_p35.jpg"
             },
             {
-                id: "prod_14",
-                order: 14,
-                name: "Ventilador de Mano Portátil (199 Vel.)",
-                category: "Bienestar y Tech",
-                price: "$35.000",
-                desc: "Plegable, recargable y ultra silencioso (30% menos ruido). Pantalla digital con 199 niveles de potencia, ideal para viajes o fijar maquillaje.",
-                image: "assets/productos/prod_14.jpg"
+                        "id": "catalogo_14",
+                        "order": 14,
+                        "name": "Espejitos llavero con brillo",
+                        "category": "Skincare y autocuidado",
+                        "price": "$15.000 cada uno",
+                        "desc": "Doble espejo compacto con detalles brillantes; práctico para llevar en el bolso o sujetar a las llaves.",
+                        "image": "catalogo_p19.jpg"
             },
             {
-                id: "prod_15",
-                order: 15,
-                name: "Bolsa de Agua Caliente Peluchuda",
-                category: "Bienestar y Tech",
-                price: "Mini $25.000 | Grande $38.000",
-                desc: "Alivia cólicos, dolores musculares o días fríos. Funda peluchuda suavecita, lavable y recargable con agua caliente.",
-                image: "assets/productos/prod_15.jpg"
+                        "id": "catalogo_15",
+                        "order": 15,
+                        "name": "Tarritos de monitas",
+                        "category": "Skincare y autocuidado",
+                        "price": "$5.000 cada uno",
+                        "desc": "Un tarrito adorable y práctico para guardar pequeños accesorios para el cabello.",
+                        "image": "catalogo_p20.jpg"
             },
             {
-                id: "prod_16",
-                order: 16,
-                name: "Antifaz Peluchudo con Gel Térmico",
-                category: "Bienestar y Tech",
-                price: "$10.000",
-                desc: "Gel interior reutilizable frío/caliente. Úsalo frío para desinflamar ojeras o caliente para aliviar estrés y dolor de cabeza. Suave y lavable.",
-                image: "assets/productos/prod_16.jpg"
+                        "id": "catalogo_16",
+                        "order": 16,
+                        "name": "Mascarillas faciales de colágeno",
+                        "category": "Skincare y autocuidado",
+                        "price": "$8.000 cada una",
+                        "desc": "Un momento de cuidado e hidratación en casa. Disponibles en opciones de rosa y 24K.",
+                        "image": "catalogo_p25.jpg"
             },
             {
-                id: "prod_17",
-                order: 17,
-                name: "Sets Aretes y Anillos Góticos (Dark)",
-                category: "Accesorios y Estilo",
-                price: "$4.500 cada set",
-                desc: "Edición tendencia: elige Set de 17 Anillos ajustables o Sets de 6 pares de aretes (diseños de poción, dragón, daga, rosa, araña y Halloween).",
-                image: "assets/productos/prod_17.jpg"
+                        "id": "catalogo_17",
+                        "order": 17,
+                        "name": "Mascarillas para rutina skincare",
+                        "category": "Skincare y autocuidado",
+                        "price": "$2.500 c/u · 2 por $4.000",
+                        "desc": "Opciones para complementar tu ritual facial y disfrutar un momento de autocuidado.",
+                        "image": "catalogo_p26.jpg"
             },
             {
-                id: "prod_18",
-                order: 18,
-                name: "Medias con Estilo (Tiernas y Cómodas)",
-                category: "Accesorios y Estilo",
-                price: "$8.000 c/u | 2 por $15.000",
-                desc: "Diseños únicos de vaquitas, ositos y estampados con mucha onda. Suaves, cómodas y perfectas para regalar o darle toque especial a tu outfit.",
-                image: "assets/productos/prod_18.jpg"
+                        "id": "catalogo_18",
+                        "order": 18,
+                        "name": "Bolsa de agua caliente mini – peluche",
+                        "category": "Skincare y autocuidado",
+                        "price": "$25.000",
+                        "desc": "Suave y reconfortante, perfecta para acompañar momentos de descanso y regalar calidez.",
+                        "image": "catalogo_p27.jpg"
             },
             {
-                id: "prod_19",
-                order: 19,
-                name: "Espejitos Llavero con Brillo (Shaker)",
-                category: "Accesorios y Estilo",
-                price: "$15.000 c/u",
-                desc: "Doble espejo práctico + llavero con purpurina en movimiento (shaker). Súper tiernos y cómodos para llevar en tu bolso o llaves.",
-                image: "assets/productos/prod_19.jpg"
+                        "id": "catalogo_19",
+                        "order": 19,
+                        "name": "Bolsa de agua caliente peluche",
+                        "category": "Skincare y autocuidado",
+                        "price": "$35.000",
+                        "desc": "Una cubierta tierna y acogedora para disfrutar de una sensación de comodidad en casa.",
+                        "image": "catalogo_p29.jpg"
             },
             {
-                id: "prod_20",
-                order: 20,
-                name: "Llaveros 3D Tiernos y Casco Mini Biker",
-                category: "Accesorios y Estilo",
-                price: "Casco $10.000 | 3D $13.000",
-                desc: "Personaliza tus llaves o moto con el exclusivo Casco Mini KMD con visor tornasol ($10.000) o llaveros 3D con correa como Stitch ($13.000).",
-                image: "assets/productos/prod_20.jpg"
+                        "id": "catalogo_20",
+                        "order": 20,
+                        "name": "Limas de uñas Kawaii",
+                        "category": "Skincare y autocuidado",
+                        "price": "$4.000 cada una",
+                        "desc": "Limas decoradas para dar forma y cuidar tus uñas con un toque alegre.",
+                        "image": "catalogo_p31.jpg"
             },
             {
-                id: "prod_21",
-                order: 21,
-                name: "Tarritos de Moñitas y Ganchitos",
-                category: "Accesorios y Estilo",
-                price: "$5.000 c/u",
-                desc: "Todo en 1 tarro práctico organizador: incluye cauchos y ganchitos para el cabello en colores surtidos súper lindos.",
-                image: "assets/productos/prod_21.jpg"
+                        "id": "catalogo_21",
+                        "order": 21,
+                        "name": "Limas de uñas Kawaii – pack x3",
+                        "category": "Skincare y autocuidado",
+                        "price": "$3.000 el pack",
+                        "desc": "Tres diseños adorables en un set práctico para tu manicura en casa.",
+                        "image": "catalogo_p33.jpg"
             },
             {
-                id: "prod_22",
-                order: 22,
-                name: "Libros para Colorear Anti-Estrés",
-                category: "Anti-Estrés y Juegos",
-                price: "$10.000 c/u",
-                desc: "Desconéctate de la rutina, estimula tu creatividad y relaja tu mente con ilustraciones únicas para trazar y colorear.",
-                image: "assets/productos/prod_22.jpg"
+                        "id": "catalogo_22",
+                        "order": 22,
+                        "name": "Bálsamo labial frutal",
+                        "category": "Skincare y autocuidado",
+                        "price": "$3.000 cada uno",
+                        "desc": "Un toque de suavidad e hidratación para los labios, en sabores frutales para llevar contigo.",
+                        "image": "catalogo_p37.jpg"
             },
             {
-                id: "prod_23",
-                order: 23,
-                name: "Spinner Esfera Transformable Anti-Estrés",
-                category: "Anti-Estrés y Juegos",
-                price: "$10.000 c/u",
-                desc: "Gira, presiona y transforma. Juguete sensorial ideal para mejorar la concentración y liberar tensión en niños y adultos.",
-                image: "assets/productos/prod_23.jpg"
+                        "id": "catalogo_23",
+                        "order": 23,
+                        "name": "Esponjitas Kawaii con soporte",
+                        "category": "Skincare y autocuidado",
+                        "price": "$4.000",
+                        "desc": "Un accesorio simpático y práctico para aplicar maquillaje y mantener la esponjita organizada.",
+                        "image": "catalogo_p38.jpg"
             },
             {
-                id: "prod_24",
-                order: 24,
-                name: "Squeeze Desestresantes Kawaii",
-                category: "Anti-Estrés y Juegos",
-                price: "Desde $2.000 hasta $12.000",
-                desc: "Suavecitos, estirables y divertidos. Ideales para apretar y liberar tensión en el estudio, oficina o como detalle tierno.",
-                image: "assets/productos/prod_24.jpg"
+                        "id": "catalogo_24",
+                        "order": 24,
+                        "name": "Kit Beauty Ruby Face",
+                        "category": "Skincare y autocuidado",
+                        "price": "$20.000 el kit",
+                        "desc": "Diadema suave y masajeador facial para sumar comodidad a tu rutina de belleza.",
+                        "image": "catalogo_p39.jpg"
             },
             {
-                id: "prod_25",
-                order: 25,
-                name: "Mini Blocks Armables (Edición Halloween)",
-                category: "Anti-Estrés y Juegos",
-                price: "$8.000 c/u",
-                desc: "Bloques de construcción tipo Lego (90 a 225 piezas) para armar figuras coleccionables (Fantasma, Calabaza, Casa Mágica).",
-                image: "assets/productos/prod_25.jpg"
+                        "id": "catalogo_25",
+                        "order": 25,
+                        "name": "Kit skincare spa",
+                        "category": "Skincare y autocuidado",
+                        "price": "$22.000",
+                        "desc": "Accesorios suaves y prácticos para acompañar tu rutina facial, limpieza y cuidado personal.",
+                        "image": "catalogo_p40.jpg"
+            },
+            {
+                        "id": "catalogo_26",
+                        "order": 26,
+                        "name": "Parches para acné – estrellitas",
+                        "category": "Skincare y autocuidado",
+                        "price": "$5.000",
+                        "desc": "Parches hidrocoloides decorativos para sumar a tu rutina de cuidado de la piel.",
+                        "image": "catalogo_p41.jpg"
+            },
+            {
+                        "id": "catalogo_27",
+                        "order": 27,
+                        "name": "Aretes artesanales en mostacilla",
+                        "category": "Mostacilla artesanal",
+                        "price": "$30.000 el par",
+                        "desc": "Cada mostacilla se ensarta con cuidado para dar forma a diseños coloridos, con movimiento y carácter.",
+                        "image": "catalogo_p42.jpg"
+            },
+            {
+                        "id": "catalogo_28",
+                        "order": 28,
+                        "name": "Collar artesanal en mostacilla",
+                        "category": "Mostacilla artesanal",
+                        "price": "$80.000",
+                        "desc": "Una pieza protagonista, tejida con paciencia y precisión. El color y el ritmo de cada mostacilla crean una joya única, hecha a mano y llena de expresión.",
+                        "image": "catalogo_p43.jpg"
+            },
+            {
+                        "id": "catalogo_29",
+                        "order": 29,
+                        "name": "Aretes florales artesanales",
+                        "category": "Mostacilla artesanal",
+                        "price": "$25.000 el par",
+                        "desc": "Flores de mostacilla elaboradas una a una, combinando color, detalle y delicadeza.",
+                        "image": "catalogo_p44.jpg"
+            },
+            {
+                        "id": "catalogo_30",
+                        "order": 30,
+                        "name": "Diseños florales de mostacilla",
+                        "category": "Mostacilla artesanal",
+                        "price": "$20.000 el par",
+                        "desc": "Combinaciones alegres hechas con cuidado para dar vida y color a tus looks.",
+                        "image": "catalogo_p45.jpg"
+            },
+            {
+                        "id": "catalogo_31",
+                        "order": 31,
+                        "name": "Colección artesanal colombiana",
+                        "category": "Mostacilla artesanal",
+                        "price": "$15.000–$30.000 el par",
+                        "desc": "Piezas inspiradas en el color y la creatividad colombiana, tejidas con paciencia y dedicación.",
+                        "image": "catalogo_p47.jpg"
+            },
+            {
+                        "id": "catalogo_32",
+                        "order": 32,
+                        "name": "Aretes artesanales con movimiento",
+                        "category": "Mostacilla artesanal",
+                        "price": "$30.000 el par",
+                        "desc": "Diseños largos y llamativos: cada cuenta y cada fleco se enlazan a mano para crear movimiento.",
+                        "image": "catalogo_p47.jpg"
+            },
+            {
+                        "id": "catalogo_33",
+                        "order": 33,
+                        "name": "Aretes en mostacilla – diseños variados",
+                        "category": "Mostacilla artesanal",
+                        "price": "$20.000–$25.000 el par",
+                        "desc": "Una colección de formas y colores para expresar tu estilo con una pieza artesanal.",
+                        "image": "catalogo_p50.jpg"
+            },
+            {
+                        "id": "catalogo_34",
+                        "order": 34,
+                        "name": "Aretes de flores en mostacilla",
+                        "category": "Mostacilla artesanal",
+                        "price": "$20.000 el par",
+                        "desc": "Pequeñas flores tejidas con mostacillas, pensadas para aportar un acento alegre y delicado.",
+                        "image": "catalogo_p48.jpg"
+            },
+            {
+                        "id": "catalogo_35",
+                        "order": 35,
+                        "name": "Aretes de mostacilla – diseños exclusivos",
+                        "category": "Mostacilla artesanal",
+                        "price": "$25.000–$30.000 el par",
+                        "desc": "Diseños geométricos y florales, construidos cuenta por cuenta con dedicación artesanal.",
+                        "image": "catalogo_p51.jpg"
+            },
+            {
+                        "id": "catalogo_36",
+                        "order": 36,
+                        "name": "Collar de mostacilla – diseño azul",
+                        "category": "Mostacilla artesanal",
+                        "price": "$60.000",
+                        "desc": "Una pieza de color intenso con tejido detallado, elaborada a mano para destacar cualquier atuendo.",
+                        "image": "catalogo_p60.jpg"
+            },
+            {
+                        "id": "catalogo_37",
+                        "order": 37,
+                        "name": "Collar artesanal – diseño geométrico",
+                        "category": "Mostacilla artesanal",
+                        "price": "$65.000",
+                        "desc": "Un diseño tejido con paciencia, en tonos contrastantes y una composición que celebra el trabajo manual.",
+                        "image": "catalogo_p61.jpg"
+            },
+            {
+                        "id": "prod_16",
+                        "order": 38,
+                        "name": "Antifaz Peluchudo con Gel Térmico",
+                        "category": "Skincare y autocuidado",
+                        "price": "$10.000",
+                        "desc": "Gel interior reutilizable frío/caliente. Úsalo frío para desinflamar ojeras o caliente para aliviar estrés y dolor de cabeza. Suave y lavable.",
+                        "image": "prod_16.jpg"
             }
         ];
 

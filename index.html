@@ -118,6 +118,18 @@
         .product-card h3 { color: #f8eacb !important; }
         .product-card p { color: #ddd4c5 !important; font-size: 0.875rem !important; }
         .product-card [class*="text-brand-wine"] { color: #f0d391 !important; }
+    
+        /* Fotos completas y fondo oscuro uniforme */
+        .product-img-container { aspect-ratio: auto !important; background: #100f0e !important; }
+        .product-img-container img { width: 100% !important; height: auto !important; object-fit: initial !important; display: block; }
+        .product-card:hover .product-img-container img { transform: none; }
+        #inicio, #nosotros, #catalogo, #contacto, body { background: #100f0e !important; }
+        #nosotros h2, #nosotros h3, #contacto h2, #contacto h3, #contacto h4 { color: #f9e7bc !important; }
+        #nosotros p, #contacto p { color: #e6dfd0 !important; }
+        #nosotros .grid > div, #contacto .lg\:col-span-7 > div { background: #211e19 !important; border-color: #655637 !important; }
+        #contacto label { color: #f9e7bc !important; }
+        #products-grid { align-items: start; }
+        @media (min-width: 1280px) { #products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
     </style>
 </head>
 <body class="font-sans bg-brand-cream text-brand-textDark antialiased selection:bg-brand-gold selection:text-brand-black">

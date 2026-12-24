@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Antojo Secreto | Un mundo de detalles para cada ocasión</title>
+    <meta name="description" content="Explora chocolates artesanales, detalles, accesorios y productos de autocuidado. Consulta disponibilidad y haz tu pedido por WhatsApp.">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Great Vibes, Playfair Display & Montserrat -->
@@ -142,7 +143,7 @@
                     <a href="#inicio" class="text-sm font-medium text-gray-200 hover:text-brand-gold transition-colors">Inicio</a>
                     <a href="#nosotros" class="text-sm font-medium text-gray-200 hover:text-brand-gold transition-colors">Nosotros</a>
                     <a href="#catalogo" class="text-sm font-medium text-gray-200 hover:text-brand-gold transition-colors">Catálogo</a>
-                    <a href="#opiniones" class="text-sm font-medium text-gray-200 hover:text-brand-gold transition-colors">Opiniones</a>
+
                     <a href="#contacto" class="text-sm font-medium text-gray-200 hover:text-brand-gold transition-colors">Contacto</a>
                 </nav>
 
@@ -165,7 +166,7 @@
             <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-brand-gold/10 hover:text-brand-gold">Inicio</a>
             <a href="#nosotros" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-brand-gold/10 hover:text-brand-gold">Sobre Nosotros</a>
             <a href="#catalogo" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-brand-gold/10 hover:text-brand-gold">Catálogo de Productos</a>
-            <a href="#opiniones" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-brand-gold/10 hover:text-brand-gold">Opiniones</a>
+
             <a href="#contacto" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-brand-gold/10 hover:text-brand-gold">Contacto y Redes</a>
         </div>
     </header>
@@ -286,7 +287,7 @@
                     </div>
                     <h3 class="font-serif text-xl font-bold text-brand-black mb-2">Calidad y Confianza</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">
-                        Atención cercana por WhatsApp, precios justos y envíos seguros hasta la puerta de tu hogar o negocio.
+                        Atención cercana por WhatsApp. Consulta disponibilidad, opciones de entrega y medios de pago antes de confirmar tu pedido.
                     </p>
                 </div>
             </div>
@@ -367,7 +368,7 @@
     <!-- ==========================================
          SECCIÓN 5: OPINIONES Y TESTIMONIOS
     =========================================== -->
-    <section id="opiniones" class="py-16 sm:py-24 bokeh-bg text-white border-t-4 border-brand-gold">
+    <section id="opiniones" hidden style="display:none" class="py-16 sm:py-24 bokeh-bg text-white border-t-4 border-brand-gold">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="text-brand-gold font-bold text-xs uppercase tracking-[0.2em]">Clientes Felices</span>
@@ -400,13 +401,13 @@
                             ¿Listo para sorprender o consentirte?
                         </h2>
                         <p class="text-gray-600 text-base leading-relaxed">
-                            Escríbenos directamente a nuestro WhatsApp para confirmar disponibilidad, armar tu combo de regalo personalizado o resolver cualquier inquietud. ¡Hacemos envíos rápidos y seguros!
+                            Escríbenos por WhatsApp para consultar disponibilidad, opciones de entrega, costos y medios de pago, o para armar un regalo personalizado.
                         </p>
                     </div>
 
                     <div class="bg-brand-black p-6 rounded-2xl border border-brand-gold/40 shadow-lg">
                         <h3 class="font-serif text-xl text-white font-semibold mb-2">Pedidos Rápidos por WhatsApp</h3>
-                        <p class="text-gray-400 text-xs mb-5">Respuesta inmediata al <strong class="text-brand-goldLight">305 294 2120</strong> para compras al detal o combos de regalo.</p>
+                        <p class="text-gray-400 text-xs mb-5">Escríbenos al <strong class="text-brand-goldLight">305 294 2120</strong> para compras al detal o combos de regalo. Antes de confirmar, consulta la disponibilidad y las condiciones de entrega y pago.</p>
                         <a href="https://wa.me/573052942120?text=Hola%20Antojo%20Secreto,%20quiero%20hacer%20un%20pedido%20desde%20la%20página%20web" target="_blank" rel="noopener noreferrer"
                            class="w-full py-4 px-6 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-3 shadow-lg transition-transform hover:-translate-y-0.5">
                             <i class="fab fa-whatsapp text-2xl"></i> Hacer mi pedido ahora
@@ -429,7 +430,7 @@
                 <div class="lg:col-span-7">
                     <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-md border border-brand-gold/20">
                         <h3 class="font-serif text-2xl font-bold text-brand-black mb-2">Formulario de Reservas y Cotizaciones</h3>
-                        <p class="text-gray-500 text-sm mb-6">¿Buscas regalos corporativos, compras al por mayor o un detalle personalizado? Déjanos tus datos y te contactaremos.</p>
+                        <p class="text-gray-500 text-sm mb-6">¿Buscas regalos corporativos, compras al por mayor o un detalle personalizado? Completa los datos para preparar tu mensaje y envíalo en WhatsApp; la solicitud no se envía automáticamente.</p>
                         
                         <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -458,7 +459,7 @@
                             </div>
 
                             <button type="submit" class="w-full py-4 rounded-xl gold-gradient-btn text-brand-black font-bold text-sm uppercase tracking-wider shadow">
-                                <i class="fas fa-paper-plane mr-2"></i> Enviar Solicitud por WhatsApp
+                                <i class="fas fa-paper-plane mr-2"></i> Preparar mensaje de WhatsApp
                             </button>
                         </form>
                     </div>
@@ -492,37 +493,10 @@
 
             <p class="text-xs text-gray-500 text-center md:text-right">
                 &copy; 2026 Antojo Secreto. Todos los derechos reservados.
-                <button type="button" onclick="openAdminUnlockModal()" class="ml-2 text-gray-600 hover:text-brand-gold transition-colors underline text-[11px]">Acceso Admin</button>
+
             </p>
         </div>
     </footer>
-
-    <!-- Modal discreto para que solo tú actives el Modo Administrador -->
-    <div id="admin-unlock-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-brand-dark border border-brand-gold/50 rounded-2xl max-w-sm w-full p-6 text-white shadow-2xl">
-            <div class="flex justify-between items-center mb-3">
-                <h3 class="font-serif text-lg font-bold text-brand-gold"><i class="fas fa-lock mr-2"></i>Acceso Administrador</h3>
-                <button type="button" onclick="closeAdminUnlockModal()" aria-label="Cerrar modal" class="text-gray-400 hover:text-white">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <p class="text-xs text-gray-300 mb-4">Ingresa tu clave secreta para mostrar los botones de agregar, editar y subir fotos.</p>
-            <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
-                <input type="password" id="admin-pass-input" required placeholder="Escribe tu clave..." 
-                    class="w-full px-4 py-2.5 rounded-xl bg-brand-black border border-brand-gold/30 focus:border-brand-gold outline-none text-sm text-white">
-                <p id="admin-pass-error" class="hidden text-xs text-red-400">Clave incorrecta. Intenta de nuevo.</p>
-                <div class="flex items-center justify-between gap-2 pt-2">
-                    <button type="button" onclick="copyPageHTML()" class="px-3 py-2 rounded-xl border border-brand-gold/40 text-brand-gold hover:bg-brand-gold/10 text-xs font-semibold flex items-center gap-1.5">
-                        <i class="fas fa-copy"></i> Copiar HTML
-                    </button>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="closeAdminUnlockModal()" class="px-4 py-2 rounded-xl border border-white/15 text-xs text-gray-300">Cancelar</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl gold-gradient-btn text-brand-black text-xs font-bold uppercase">Entrar</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
 
     <!-- Botón Flotante de WhatsApp siempre visible -->
     <a href="https://wa.me/573052942120?text=Hola%20Antojo%20Secreto,%20vengo%20de%20su%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer"
@@ -656,7 +630,6 @@
     <script>
         // Datos oficiales de Antojo Secreto
         const WHATSAPP_NUMBER = "573052942120";
-        const ADMIN_SECRET_KEY = "antojo2026";
         const STORAGE_KEY = "antojo_secreto_catalogo_v2";
         const REVIEWS_STORAGE_KEY = "antojo_secreto_opiniones_v1";
 
@@ -1240,20 +1213,8 @@
         }
 
         function loadCatalog() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        products = parsed;
-                        return;
-                    }
-                }
-            } catch (e) {
-                console.warn("No se pudo leer el catálogo guardado:", e);
-            }
+            // La versión publicada es la fuente de datos. No se borra ningún respaldo local anterior.
             products = JSON.parse(JSON.stringify(defaultProducts));
-            saveCatalogToStorage();
         }
 
         function updateCategoryCounts() {
@@ -1381,31 +1342,6 @@
                 showToast('No se pudo descargar el archivo HTML.');
             }
         }
-
-        function verifyAdminPassword(event) {
-            event.preventDefault();
-            const input = document.getElementById('admin-pass-input');
-            const err = document.getElementById('admin-pass-error');
-            const typed = (input?.value || '').trim();
-
-            if (typed === ADMIN_SECRET_KEY) {
-                if (err) err.classList.add('hidden');
-                closeAdminUnlockModal();
-                isAdminMode = true;
-                applyAdminUI();
-                showToast('Modo Administrador activado solo para ti.');
-            } else {
-                if (err) err.classList.remove('hidden');
-            }
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
-                e.preventDefault();
-                if (!isAdminMode) openAdminUnlockModal();
-                else toggleAdminMode();
-            }
-        });
 
         function applyAdminUI() {
             const toolbar = document.getElementById('admin-toolbar');

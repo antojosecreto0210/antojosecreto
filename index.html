@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Antojo Secreto | Un mundo de detalles para cada ocasión</title>
     <meta name="description" content="Explora chocolates artesanales, detalles, accesorios y productos de autocuidado. Consulta disponibilidad y haz tu pedido por WhatsApp.">
+    <link rel="canonical" href="https://antojosecreto0210.github.io/antojosecreto/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:title" content="Antojo Secreto | Detalles para cada ocasión">
+    <meta property="og:description" content="Chocolates, detalles, accesorios y autocuidado. Envíos a nivel nacional. Consulta tu pedido por WhatsApp.">
+    <meta property="og:url" content="https://antojosecreto0210.github.io/antojosecreto/">
+    <meta property="og:image" content="https://antojosecreto0210.github.io/antojosecreto/vista_catalogo_p42.jpg">
+    <meta property="og:image:alt" content="Aretes artesanales en mostacilla de Antojo Secreto">
+    <meta name="twitter:card" content="summary_large_image">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Great Vibes, Playfair Display & Montserrat -->
@@ -182,7 +191,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-wine/40 border border-brand-gold/40 text-brand-goldLight text-xs font-semibold tracking-wider uppercase mb-6">
-                        <i class="fas fa-sparkles"></i> Envíos Seguros & Atención Personalizada
+                        <i class="fas fa-sparkles"></i> Envíos a nivel nacional & Atención personalizada
                     </div>
                     
                     <h1 class="font-script text-5xl sm:text-7xl lg:text-8xl gold-gradient-text mb-3 leading-tight">
@@ -211,9 +220,7 @@
                     <div class="relative mx-auto max-w-md">
                         <div class="absolute -inset-1 bg-gradient-to-r from-brand-gold via-brand-wine to-brand-gold rounded-3xl blur opacity-40"></div>
                         <div class="relative bg-brand-dark border border-brand-gold/40 rounded-3xl p-8 text-center shadow-2xl">
-                            <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-gradient-to-br from-brand-wineDark to-brand-black border-2 border-brand-gold flex items-center justify-center shadow-inner">
-                                <i class="fas fa-infinity text-4xl gold-gradient-text"></i>
-                            </div>
+                            <img src="vista_catalogo_p42.jpg" alt="Aretes artesanales de mostacilla de Antojo Secreto" class="w-full max-w-xs h-56 mx-auto mb-5 rounded-2xl object-contain bg-black" fetchpriority="high">
                             <h3 class="font-script text-4xl gold-gradient-text mb-1">Antojo Secreto</h3>
                             <p class="text-xs text-gray-400 uppercase tracking-widest mb-6">Detalles • Belleza • Novedades</p>
                             
@@ -234,7 +241,7 @@
                                     <span class="w-8 h-8 rounded-full border border-brand-gold/50 flex items-center justify-center text-brand-gold shrink-0">
                                         <i class="fas fa-heart text-xs"></i>
                                     </span>
-                                    <span>Calidad, distinción y compra segura</span>
+                                    <span>Detalles con atención personalizada</span>
                                 </div>
                             </div>
                         </div>
@@ -330,6 +337,16 @@
                     <button type="button" onclick="resetDefaultProducts()" class="px-3 py-2.5 rounded-xl border border-gray-300 text-gray-600 hover:bg-gray-100 text-xs font-medium" title="Restaurar catálogo original">
                         <i class="fas fa-rotate-left"></i>
                     </button>
+                </div>
+            </div>
+
+            <div class="mb-10 rounded-2xl border border-brand-gold/40 p-5 bg-brand-dark">
+                <h3 class="font-serif text-xl font-bold text-brand-goldLight mb-2">Ideas para regalar</h3>
+                <p class="text-sm text-gray-300 mb-4">Explora chocolates artesanales, accesorios en mostacilla y opciones de autocuidado.</p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="setCategory('Chocolates artesanales')" class="px-4 py-2 rounded-xl border border-brand-gold/60 text-brand-goldLight text-sm">Chocolates</button>
+                    <button type="button" onclick="setCategory('Mostacilla artesanal')" class="px-4 py-2 rounded-xl border border-brand-gold/60 text-brand-goldLight text-sm">Mostacilla</button>
+                    <button type="button" onclick="setCategory('Skincare y autocuidado')" class="px-4 py-2 rounded-xl border border-brand-gold/60 text-brand-goldLight text-sm">Autocuidado</button>
                 </div>
             </div>
 
@@ -1402,7 +1419,7 @@
                 const currentIdx = (activeSlideIndex[prod.id] || 0) % imgs.length;
                 const activeImgSrc = imgs[currentIdx];
                 const safeTitleAttr = String(prod.name || "Producto").replace(/"/g, "&quot;");
-                const mediaMarkup = `<img id="img-${prod.id}" src="${activeImgSrc}" alt="${safeTitleAttr}" referrerpolicy="no-referrer">`;
+                const mediaMarkup = `<img id="img-${prod.id}" src="${activeImgSrc}" alt="${safeTitleAttr}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 
                 const waText = encodeURIComponent(`Hola Antojo Secreto, me interesa el producto: *${prod.name}* (${prod.price}). ¿Tienen disponibilidad?`);
                 const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
